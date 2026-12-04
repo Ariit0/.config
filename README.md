@@ -1,3 +1,40 @@
 # .ariito
 
-Personal Configurations for Development.
+Personal dev config. This repo is the source of truth: `install.sh` symlinks or includes everything, so editing a file here changes every machine after a `git pull`.
+
+## Install
+
+```sh
+git clone <this repo> ~/_dev/.config
+cd ~/_dev/.config && ./install.sh
+```
+
+| OS      | Where to run it           | Shell it configures |
+|---------|---------------------------|---------------------|
+| macOS   | any terminal              | `~/.zshrc`          |
+| Ubuntu  | any terminal              | `~/.bashrc`         |
+| Windows | **inside WSL** (Ubuntu)   | `~/.bashrc` in WSL  |
+
+The script picks the rc file from `$SHELL`. You can run it again safely: it skips anything already set up. If a real file is in the way, the script moves it to `<file>.bak` first.
+
+## What it sets up
+
+**WezTerm** (`terminal/.wezterm.lua` → `~/.wezterm.lua`)
+- On WSL, WezTerm runs on Windows and reads `%USERPROFILE%\.wezterm.lua`. The script writes a one-line stub there that loads this repo's file through `\\wsl.localhost\...`.
+- On Windows, WezTerm opens straight into the default WSL distro (`default_prog`).
+- Font: install **Hack** first (`brew install --cask font-hack` on macOS; on Windows, install it on the Windows side, not in WSL).
+- Reload after an edit with `Ctrl+Shift+R`.
+
+**Prompt** (`terminal/style.sh`)
+- The script appends one line to your rc file: `export DEV_CONFIG=...; source "$DEV_CONFIG/terminal/style.sh"`.
+- `style.sh` sets the same prompt in bash and zsh: `[user@host dir (branch) [aws-profile] [tf:workspace]]`.
+
+**tmux** (`terminal/.tmux.conf` and the `.*_help.sh` cheat sheets → `~/`)
+
+**Git** (`git/.gitconfig`)
+- Added to `~/.gitconfig` as an `[include]`, which gives you the shared aliases (`lg`, `tree`, `re`, `pf`, …) and settings.
+- Keep machine-specific settings in `~/.gitconfig` itself: `user.name`, `user.email` and credential helpers.
+
+## Migrating an existing machine
+
+Delete any old prompt lines from `~/.zshrc` or `~/.bashrc`, such as `source ~/.config/terminal/git-prompt.sh` or a hand-written `PS1=...`, so they don't override `style.sh`. Run `install.sh` once you've removed them.

@@ -30,6 +30,7 @@ if is_macos then
 elseif is_windows then
   config.window_background_opacity = 0.60 -- Acrylic looks better slightly more opaque
   config.win32_system_backdrop = 'Acrylic'
+  config.default_prog = { 'wsl.exe', '--cd', '~' } -- always open the default WSL distro
 end
 
 

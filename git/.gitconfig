@@ -1,4 +1,5 @@
-# Copy the following into global .gitconfig
+# Shared git config. install.sh adds this file to ~/.gitconfig via [include].
+# Keep machine-specific settings (user, credential helpers, difftools) in ~/.gitconfig.
 [alias]
         tree = log --graph --decorate --pretty=oneline --abbrev-commit
         lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
@@ -8,6 +9,8 @@
         st = status
         cp = cherry-pick --edit
         re = "!f() { git rebase -i HEAD~$1; }; f"
+        pf = push --force-with-lease
+        cpf = "!f() { git diff $1 -- $2 | git apply -;}; f"
 [rerere]
         enabled = true
 [fetch]
