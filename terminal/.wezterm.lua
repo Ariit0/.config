@@ -16,18 +16,18 @@ config.max_fps = 144
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = true
 config.window_decorations = 'RESIZE'
+config.font = wezterm.font("Hack", { weight = "Regular" })
 config.font_size = 16
 config.color_scheme = 'Dracula'
+config.window_frame = {
+  font = wezterm.font("Hack", { weight = "Bold" })
+}
 
--- Base opacity for transparent backgrounds
 config.window_background_opacity = 0.85
 
--- Conditional configuration based on the platform
 if is_macos then
-  -- macOS specific configuration
   config.macos_window_background_blur = 25
 elseif is_windows then
-  -- Windows specific configuration
   config.window_background_opacity = 0.60 -- Acrylic looks better slightly more opaque
   config.win32_system_backdrop = 'Acrylic'
 end

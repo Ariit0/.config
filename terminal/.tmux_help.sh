@@ -1,0 +1,33 @@
+#!/bin/bash
+clear
+echo -e "\033[1;33m========================================================\033[0m"
+echo -e "\033[1;32m                 MY PERSONAL TMUX CHEAT SHEET          \033[0m"
+echo -e "\033[1;33m========================================================\033[0m"
+echo -e " PREFIX KEY: \033[1;36m\` (Backtick)\033[0m"
+echo -e " * Double-tap \` to type a real backtick in your code."
+echo ""
+echo -e "\033[1;34m[ PANE CREATION ]\033[0m"
+echo -e "  \` then |   -> Split Panel Vertically"
+echo -e "  \` then -   -> Split Panel Horizontally"
+echo -e "  \` then x   -> Close Current Pane instantly"
+echo -e "  \` then z   -> Zoom/Maximize Pane (Toggle on/off)"
+echo ""
+echo -e "\033[1;34m[ NAVIGATION & RESIZING ]\033[0m"
+echo -e "  Alt + Arrow -> Move focus between panes (No prefix needed)"
+echo -e "  \` then Arrow-> Resize current pane border by 5 grid units"
+echo -e "  Mouse Drag  -> Click and drag borders to resize manually"
+echo ""
+echo -e "\033[1;34m[ SAVING LAYOUTS (PERSISTENCE) ]\033[0m"
+echo -e "  \` then Ctrl+s -> Save all window & layout dimensions"
+echo -e "  \` then Ctrl+r -> Restore saved workspace layouts"
+echo ""
+echo -e "\033[1;34m[ GLOBAL TOOLS ]\033[0m"
+echo -e "  \` then r   -> Reload configuration settings"
+echo -e "  \` then ?   -> Open the native full system bindings list"
+echo -e "  \` then h   -> Toggle this cheat sheet screen open/closed"
+echo -e "\033[1;33m========================================================\033[0m"
+echo -e "\033[1;30mPress 'q' or 'Ctrl+C' to close this helper window...\033[0m"
+
+# Keep the window alive until they exit
+read -n 1 -s -r -p ""
+
