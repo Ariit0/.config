@@ -38,3 +38,9 @@ The script picks the rc file from `$SHELL`. You can run it again safely: it skip
 ## Migrating an existing machine
 
 Delete any old prompt lines from `~/.zshrc` or `~/.bashrc`, such as `source ~/.config/terminal/git-prompt.sh` or a hand-written `PS1=...`, so they don't override `style.sh`. Run `install.sh` once you've removed them.
+
+## Updating the config
+
+- **Change an existing file:** edit it here, then commit and push. Other machines just `git pull`.
+- **Add a new file:** put it in the repo, add a `link "$DEV_CONFIG/<file>" "$HOME/<where>"` line to `install.sh`, then commit and push. Other machines run `git pull && ./install.sh`.
+- **More WezTerm settings:** add them to `terminal/.wezterm.lua`.
