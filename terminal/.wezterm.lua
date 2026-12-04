@@ -39,12 +39,17 @@ config.colors = {
 
 config.window_background_opacity = 0.85
 
+-- Open every window in tmux, attaching to the "main" session if it's already running.
+-- Falls back to a plain shell if tmux isn't installed.
+local tmux = 'command -v tmux >/dev/null && exec tmux new -A -s main || exec "$SHELL" -l'
+config.default_prog = { os.getenv('SHELL') or '/bin/bash', '-lc', tmux }
+
 if is_macos then
   config.macos_window_background_blur = 25
 elseif is_windows then
   config.window_background_opacity = 0.60 -- Acrylic looks better slightly more opaque
   config.win32_system_backdrop = 'Acrylic'
-  config.default_prog = { 'wsl.exe', '--cd', '~' } -- always open the default WSL distro
+  config.default_prog = { 'wsl.exe', '--cd', '~', '--', 'bash', '-lc', tmux } -- always open the default WSL distro
   -- No title bar on Windows, so keep the tab bar visible as the drag handle, with min/max/close buttons in it
   config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
   config.hide_tab_bar_if_only_one_tab = false
