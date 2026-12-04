@@ -16,11 +16,25 @@ config.max_fps = 144
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = true
 config.window_decorations = 'RESIZE'
-config.font = wezterm.font("Hack", { weight = "Regular" })
+config.font = wezterm.font_with_fallback({ "Hack", "JetBrains Mono" }) -- JetBrains Mono ships with WezTerm, used if Hack is missing
 config.font_size = 16
 config.color_scheme = 'Dracula'
+-- Tab bar in Dracula colours to match the colour scheme
+local dracula = { bg = '#282a36', line = '#44475a', fg = '#f8f8f2', comment = '#6272a4', purple = '#bd93f9' }
 config.window_frame = {
-  font = wezterm.font("Hack", { weight = "Bold" })
+  font = wezterm.font_with_fallback({ { family = "Hack", weight = "Bold" }, { family = "JetBrains Mono", weight = "Bold" } }),
+  active_titlebar_bg = dracula.bg,
+  inactive_titlebar_bg = dracula.bg,
+}
+config.colors = {
+  tab_bar = {
+    inactive_tab_edge = dracula.bg,
+    active_tab = { bg_color = dracula.purple, fg_color = dracula.bg },
+    inactive_tab = { bg_color = dracula.line, fg_color = dracula.fg },
+    inactive_tab_hover = { bg_color = dracula.comment, fg_color = dracula.fg },
+    new_tab = { bg_color = dracula.bg, fg_color = dracula.fg },
+    new_tab_hover = { bg_color = dracula.comment, fg_color = dracula.fg },
+  },
 }
 
 config.window_background_opacity = 0.85

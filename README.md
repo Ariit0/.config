@@ -22,14 +22,14 @@ The script picks the rc file from `$SHELL`. You can run it again safely: it skip
 **WezTerm** (`terminal/.wezterm.lua` → `~/.wezterm.lua`)
 - On WSL, WezTerm runs on Windows and reads `%USERPROFILE%\.wezterm.lua`. The script writes a one-line stub there that loads this repo's file through `\\wsl.localhost\...`.
 - On Windows, WezTerm opens straight into the default WSL distro (`default_prog`).
-- Font: install **Hack** first (`brew install --cask font-hack` on macOS; on Windows, install it on the Windows side, not in WSL).
+- Font: **Hack** (`brew install --cask font-hack` on macOS). On Windows, install it on the Windows side, not in WSL: download the zip from https://github.com/source-foundry/Hack/releases, select the `.ttf` files, right-click → **Install for all users**, then restart WezTerm. Without Hack, WezTerm falls back to its built-in JetBrains Mono.
 - Reload after an edit with `Ctrl+Shift+R`.
 
 **Prompt** (`terminal/style.sh`)
 - The script appends one line to your rc file: `export DEV_CONFIG=...; source "$DEV_CONFIG/terminal/style.sh"`.
 - `style.sh` sets the same prompt in bash and zsh: `[user@host dir (branch) [aws-profile] [tf:workspace]]`.
 
-**tmux** (`terminal/.tmux.conf` and the `.*_help.sh` cheat sheets → `~/`)
+**tmux** (`terminal/.tmux.conf` and the `.tmux_help.sh` cheat sheet → `~/`, opened with prefix then `h`)
 
 **Git** (`git/.gitconfig`)
 - Added to `~/.gitconfig` as an `[include]`, which gives you the shared aliases (`lg`, `tree`, `re`, `pf`, …) and settings.

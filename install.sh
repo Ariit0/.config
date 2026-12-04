@@ -13,11 +13,9 @@ link() { # link <file in repo> <path in home>; backs up a real file once
 # Terminal
 link "$DEV_CONFIG/terminal/.wezterm.lua" "$HOME/.wezterm.lua"
 link "$DEV_CONFIG/terminal/.tmux.conf" "$HOME/.tmux.conf"
-for f in .master_help.sh .tmux_help.sh .nvim_help.sh; do
-  link "$DEV_CONFIG/terminal/$f" "$HOME/$f"
-done
+link "$DEV_CONFIG/terminal/.tmux_help.sh" "$HOME/.tmux_help.sh"
 
-# Prompt (git-prompt.sh + style.sh) for whichever shell is the login shell
+# Prompt (style.sh) for whichever shell is the login shell
 case "$(basename "${SHELL:-bash}")" in zsh) rc="$HOME/.zshrc" ;; *) rc="$HOME/.bashrc" ;; esac
 touch "$rc"
 if ! grep -qF 'terminal/style.sh' "$rc"; then
