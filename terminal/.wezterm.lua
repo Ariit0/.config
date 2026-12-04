@@ -31,6 +31,9 @@ elseif is_windows then
   config.window_background_opacity = 0.60 -- Acrylic looks better slightly more opaque
   config.win32_system_backdrop = 'Acrylic'
   config.default_prog = { 'wsl.exe', '--cd', '~' } -- always open the default WSL distro
+  -- No title bar on Windows, so keep the tab bar visible as the drag handle, with min/max/close buttons in it
+  config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
+  config.hide_tab_bar_if_only_one_tab = false
 end
 
 
